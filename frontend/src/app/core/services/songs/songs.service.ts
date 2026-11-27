@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { environment } from '../../../../environments/environment.development';
+import { environment } from '../../../../environments/environment';
 import { Song } from './song.entity';
 import { Observable, of } from 'rxjs';
 import { SongResponse } from '../../../shared/interfaces/song-response';

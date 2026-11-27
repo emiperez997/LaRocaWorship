@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { User } from '../users/user.entity';
-import { environment } from '../../../../environments/environment.development';
+import { environment } from '../../../../environments/environment';
 import { of } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
 import { Router } from '@angular/router';
@@ -45,13 +45,13 @@ export class AuthService {
       const currentTime = new Date().getTime() / 1000;
 
       if (decoded.exp < currentTime) {
-        this.logout();
+        this.clearSession();
         return of(false);
       }
 
       return of(true);
     } catch (error) {
-      this.logout();
+      this.clearSession();
       return of(false);
     }
   }
@@ -66,14 +66,17 @@ export class AuthService {
     );
   }
 
-  logout() {
+  private clearSession() {
     localStorage.removeItem('token');
 
     this.store.dispatch({
       type: '[Auth] Unset Auth User',
     });
+  }
 
-    this.router.navigate(['/login']);
+  logout() {
+    this.clearSession();
+    this.router.navigate(['/auth/login']);
   }
 
   register(user: User) {
